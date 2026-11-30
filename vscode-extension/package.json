@@ -1,0 +1,81 @@
+{
+  "name": "pnx-fm7-tools",
+  "displayName": "FM-7 / MC6809 Dev Tools",
+  "description": "MC6809 registers, memory viewer for FM-7 C development.",
+  "version": "0.1.0",
+  "publisher": "pnx-fm7",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mikan-workshop/pnx-fm7-sdk.git"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "fm7-dev-container",
+          "title": "FM-7 / MC6809",
+          "icon": "$(circuit-board)"
+        }
+      ]
+    },
+    "views": {
+      "fm7-dev-container": [
+        {
+          "id": "fm7RegistersView",
+          "name": "MC6809 Registers"
+        },
+        {
+          "id": "fm7MemoryView",
+          "name": "FM-7 Memory Dump"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "fm7.refreshRegisters",
+        "title": "FM-7: Refresh Registers & Memory",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "fm7.setMemoryAddress",
+        "title": "FM-7: Change Memory Dump Address",
+        "icon": "$(search)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "fm7.refreshRegisters",
+          "when": "view == fm7RegistersView || view == fm7MemoryView",
+          "group": "navigation"
+        },
+        {
+          "command": "fm7.setMemoryAddress",
+          "when": "view == fm7MemoryView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,16 @@
+
+# Build artifacts
+*.o
+*.elf
+*.bin
+*.d77
+*.map
+.gdb_autorun
+
+# Local machine-specific VS Code settings
+.vscode/settings.json
+
+# VS Code extension build files
+vscode-extension/node_modules/
+vscode-extension/out/
+vscode-extension/*.vsix

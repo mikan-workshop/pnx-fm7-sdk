@@ -1,0 +1,19 @@
+{
+    "name": "FM-7 Clang Dev",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools"
+            ]
+        }
+    },
+    "containerEnv": {
+        "HOST_WORKSPACE_FOLDER": "${localWorkspaceFolder}"
+    },
+    "postCreateCommand": "bash vscode-extension/build_vsix.sh",
+    "remoteUser": "root"
+}

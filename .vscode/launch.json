@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "FM-7 Debug (eFM7)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${fileDirname}/testprog.elf",
+            "cwd": "${fileDirname}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/bin/m6809-gdb",
+            "miDebuggerServerAddress": "host.docker.internal:1234",
+            "preLaunchTask": "Build FM-7 Project",
+            "setupCommands": [
+                {
+                    "description": "Set target architecture to m6809",
+                    "text": "-gdb-set architecture m6809",
+                    "ignoreFailures": true
+                }
+            ],
+            "postRemoteConnectCommands": [
+                {
+                    "description": "Register autorun file path",
+                    "text": "-interpreter-exec console \"monitor autorun '${config:fm7.hostWorkspaceRoot}/.gdb_autorun'\"",
+                    "ignoreFailures": false
+                }
+            ]
+        }
+    ]
+}
