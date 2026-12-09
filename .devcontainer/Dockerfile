@@ -22,10 +22,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /opt/llvm-mc6809 && \
-    API_URL=$(printf "https://api.%s/repos/markrvmurray/llvm-mc6809/releases" "github.com") && \
+    API_URL=$(printf "https://api.%s/repos/markrvmurray/llvm-mc6809/releases/latest" "github.com") && \
     RELEASE_URL=$(curl -sL -H "Accept: application/vnd.github+json" "${API_URL}" \
 
-      | jq -r '.[].assets[] | select(.name | test("linux.*x86_64|x86_64.*linux"; "i")) | .browser_download_url' \
+      | jq -r '.assets[] | select(.name | test("linux.*x86_64|x86_64.*linux"; "i")) | .browser_download_url' \
       | head -n 1) && \
     echo "Downloading: ${RELEASE_URL}" && \
     test -n "${RELEASE_URL}" && \
